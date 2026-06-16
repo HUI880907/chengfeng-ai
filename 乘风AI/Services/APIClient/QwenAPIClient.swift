@@ -1,6 +1,7 @@
 import Foundation
+import Combine
 
-class QwenAPIClient {
+class QwenAPIClient: ObservableObject {
     var baseURL: String
     var apiKey: String
     var model: String

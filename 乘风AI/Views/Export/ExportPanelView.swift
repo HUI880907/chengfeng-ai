@@ -96,7 +96,7 @@ struct ExportPanelView: View {
                 }
             }
             .sheet(isPresented: $showShareSheet) {
-                ActivityView(activityItems: [shareText])
+                ActivityView(activityItems: [shareText], applicationActivities: nil)
             }
         }
     }

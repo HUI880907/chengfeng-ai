@@ -18,7 +18,7 @@ class ConversationStore: ObservableObject {
         return documents.appendingPathComponent("chenfeng_conversations.json")
     }
     
-    private init() {
+    init() {
         loadConversations()
         if conversations.isEmpty {
             let _ = createConversation()

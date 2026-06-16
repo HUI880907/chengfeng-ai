@@ -58,4 +58,5 @@ targets:
     settings:
       base:
         INFOPLIST_FILE: 乘风AI/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.chengfeng.ai
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon

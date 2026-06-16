@@ -12,7 +12,7 @@ class SettingsStore: ObservableObject {
     
     private let settingsKey = "ChengFengAI_Settings"
     
-    private init() {
+    init() {
         if let data = UserDefaults.standard.data(forKey: settingsKey),
            let savedSettings = try? JSONDecoder().decode(AppSettings.self, from: data) {
             settings = savedSettings

@@ -1,6 +1,7 @@
 import Foundation
+import Combine
 
-class IOSLocalModelService {
+class IOSLocalModelService: ObservableObject {
     func sendMessage(_ content: String, context: [Message]?) async throws -> String {
         return try await withCheckedThrowingContinuation { continuation in
             DispatchQueue.global(qos: .userInitiated).async { [weak self] in

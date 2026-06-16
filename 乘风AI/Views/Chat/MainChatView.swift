@@ -56,7 +56,7 @@ struct MainChatView: View {
             
             Text("请选择或创建一个对话开始聊天")
                 .font(.subheadline)
-                .foregroundColor(.tertiary)
+                .foregroundStyle(.tertiary)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding()
