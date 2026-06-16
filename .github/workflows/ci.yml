@@ -37,48 +37,70 @@ jobs:
       
       - name: 构建 iOS 应用
         run: |
+          echo "=== 开始构建 ==="
           xcodebuild build \
             -project "乘风AI.xcodeproj" \
             -scheme "乘风AI" \
             -configuration Release \
             -destination 'generic/platform=iOS' \
             -derivedDataPath ./DerivedData \
-            -quiet \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
-            ONLY_ACTIVE_ARCH=NO
+            ONLY_ACTIVE_ARCH=NO 2>&1 | tee build.log
+          echo "=== 构建命令完成, 检查结果 ==="
+          tail -50 build.log
       
       - name: 验证构建产物
         run: |
           echo "=== DerivedData Build 目录 ==="
-          ls -la DerivedData/Build/Products/Release-iphoneos/ 2>&1 || true
+          ls -laR DerivedData/Build/Products/Release-iphoneos/ 2>&1 || true
+          echo ""
+          echo "=== 搜索所有 .app 文件 ==="
+          find DerivedData -name "*.app" -type d 2>/dev/null || true
       
       - name: 创建 IPA 文件
         run: |
+          echo "=== 当前目录 ==="
+          pwd
+          ls -la
+          echo ""
+          
+          echo "=== 查找 .app 文件 ==="
+          APP_DIR=$(find . -name "*.app" -type d 2>/dev/null | head -1)
+          echo "找到 APP_DIR: $APP_DIR"
+          
+          if [ -z "$APP_DIR" ]; then
+            echo "错误：找不到任何 .app 文件！"
+            echo "检查 DerivedData..."
+            ls -laR DerivedData/ 2>&1 | head -100
+            exit 1
+          fi
+          
           echo "=== 创建 Payload 目录 ==="
           mkdir -p Payload
           
           echo "=== 复制 .app 到 Payload ==="
-          APP_PATH="DerivedData/Build/Products/Release-iphoneos/乘风AI.app"
+          APP_NAME=$(basename "$APP_DIR")
+          echo "APP_NAME: $APP_NAME"
+          cp -R "$APP_DIR" Payload/
           
-          if [ -d "$APP_PATH" ]; then
-            cp -R "$APP_PATH" Payload/
-            
-            echo "=== 创建 IPA 包 ==="
-            cd Payload && zip -r ../ChengFengAI.ipa "乘风AI.app" && cd ..
-            
-            echo "=== IPA 文件信息 ==="
-            ls -lh ChengFengAI.ipa
-            echo ""
-            echo "=== Payload 内容 ==="
-            ls -la Payload/
-          else
-            echo "错误：找不到 .app 文件路径 $APP_PATH"
-            echo "检查是否有其他路径..."
-            find DerivedData -name "*.app" -type d 2>/dev/null || true
+          echo "=== Payload 内容 ==="
+          ls -la Payload/
+          
+          echo "=== 创建 IPA 包 ==="
+          cd Payload
+          zip -r ../ChengFengAI.ipa "$APP_NAME"
+          cd ..
+          
+          echo "=== IPA 文件信息 ==="
+          ls -lh ChengFengAI.ipa
+          
+          if [ ! -f "ChengFengAI.ipa" ]; then
+            echo "错误：IPA 文件创建失败！"
             exit 1
           fi
+          echo "=== IPA 创建成功 ==="
       
       - name: 上传 IPA 构建产物
         uses: actions/upload-artifact@v4
