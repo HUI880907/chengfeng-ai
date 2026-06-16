@@ -89,9 +89,7 @@ jobs:
           ls -la Payload/
           
           echo "=== 创建 IPA 包 ==="
-          cd Payload
-          zip -r ../ChengFengAI.ipa "$APP_NAME"
-          cd ..
+          zip -r ChengFengAI.ipa Payload/
           
           echo "=== IPA 文件信息 ==="
           ls -lh ChengFengAI.ipa
