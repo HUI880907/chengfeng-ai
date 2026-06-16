@@ -41,5 +41,5 @@ fastlane/test_output
 # Logs
 *.log
 
-# UserDefaults
-*.plist
+# 注意：保留应用程序的 Info.plist 文件
+# （不在此处添加 plist 忽略规则）
