@@ -1,0 +1,93 @@
+name: 乘风AI - iOS IPA构建
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+      
+      - name: 列出文件结构
+        run: |
+          echo "=== 项目根目录 ==="
+          ls -la
+          echo ""
+          echo "=== 乘风AI目录结构 ==="
+          find 乘风AI -type f | head -80
+      
+      - name: 安装 XcodeGen
+        run: brew install xcodegen
+      
+      - name: 生成 Xcode 项目
+        run: xcodegen generate
+      
+      - name: 验证项目生成
+        run: |
+          echo "=== 项目文件 ==="
+          ls -la | grep xcodeproj
+          echo ""
+          echo "=== 生成的 scheme ==="
+          xcodebuild -list 2>&1 || true
+      
+      - name: 构建 iOS 应用
+        run: |
+          xcodebuild build \
+            -project "乘风AI.xcodeproj" \
+            -scheme "乘风AI" \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath ./DerivedData \
+            -quiet \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            ONLY_ACTIVE_ARCH=NO
+      
+      - name: 验证构建产物
+        run: |
+          echo "=== DerivedData Build 目录 ==="
+          ls -la DerivedData/Build/Products/Release-iphoneos/ 2>&1 || true
+      
+      - name: 创建 IPA 文件
+        run: |
+          echo "=== 创建 Payload 目录 ==="
+          mkdir -p Payload
+          
+          echo "=== 复制 .app 到 Payload ==="
+          APP_PATH="DerivedData/Build/Products/Release-iphoneos/乘风AI.app"
+          
+          if [ -d "$APP_PATH" ]; then
+            cp -R "$APP_PATH" Payload/
+            
+            echo "=== 创建 IPA 包 ==="
+            cd Payload && zip -r ../ChengFengAI.ipa "乘风AI.app" && cd ..
+            
+            echo "=== IPA 文件信息 ==="
+            ls -lh ChengFengAI.ipa
+            echo ""
+            echo "=== Payload 内容 ==="
+            ls -la Payload/
+          else
+            echo "错误：找不到 .app 文件路径 $APP_PATH"
+            echo "检查是否有其他路径..."
+            find DerivedData -name "*.app" -type d 2>/dev/null || true
+            exit 1
+          fi
+      
+      - name: 上传 IPA 构建产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: 乘风AI-iOS-IPA
+          path: ChengFengAI.ipa
+      
+      - name: 上传 xcodeproj 备份
+        uses: actions/upload-artifact@v4
+        with:
+          name: 乘风AI-Xcode-Project
+          path: 乘风AI.xcodeproj
