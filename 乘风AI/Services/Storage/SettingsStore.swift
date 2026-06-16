@@ -2,7 +2,6 @@ import Foundation
 import Combine
 
 class SettingsStore: ObservableObject {
-    static let shared = SettingsStore()
     
     @Published var settings: AppSettings {
         didSet {

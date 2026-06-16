@@ -22,9 +22,17 @@ enum AIModeStrategy: String, Codable, CaseIterable {
     }
 }
 
+enum AppConstants {
+    static let defaultBaseURL = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    static let defaultModel = "qwen3.5-9b-chat"
+    static let bundleID = "com.chengfeng.ai"
+    static let appName = "乘风AI"
+}
+
 struct AppSettings: Codable, Equatable {
     var apiKey: String = ""
-    var defaultModel: String = "qwen3.5-9b-chat"
+    var baseURL: String = AppConstants.defaultBaseURL
+    var defaultModel: String = AppConstants.defaultModel
     var aiModeStrategy: AIModeStrategy = .auto
     var speechRate: Double = 0.5
     var speechPitch: Double = 1.0

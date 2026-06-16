@@ -116,7 +116,10 @@ struct ExportPanelView: View {
         }
         let alert = UIAlertController(title: "导出完成", message: "所有对话已导出到文档目录（.md 格式）", preferredStyle: .alert)
         alert.addAction(UIAlertAction(title: "好的", style: .default))
-        UIApplication.shared.windows.first?.rootViewController?.present(alert, animated: true)
+        if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+           let rootVC = windowScene.windows.first?.rootViewController {
+            rootVC.present(alert, animated: true)
+        }
     }
     
     private func exportAllAsText() {
@@ -126,6 +129,9 @@ struct ExportPanelView: View {
         }
         let alert = UIAlertController(title: "导出完成", message: "所有对话已导出到文档目录（.txt 格式）", preferredStyle: .alert)
         alert.addAction(UIAlertAction(title: "好的", style: .default))
-        UIApplication.shared.windows.first?.rootViewController?.present(alert, animated: true)
+        if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+           let rootVC = windowScene.windows.first?.rootViewController {
+            rootVC.present(alert, animated: true)
+        }
     }
 }

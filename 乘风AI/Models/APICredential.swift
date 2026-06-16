@@ -5,7 +5,7 @@ struct APICredential: Codable, Equatable {
     let modelName: String
     let baseURL: String
     
-    init(apiKey: String, modelName: String = "qwen3.5-9b-chat", baseURL: String = "https://dashscope.aliyuncs.com/compatible-mode/v1") {
+    init(apiKey: String, modelName: String = AppConstants.defaultModel, baseURL: String = AppConstants.defaultBaseURL) {
         self.apiKey = apiKey
         self.modelName = modelName
         self.baseURL = baseURL

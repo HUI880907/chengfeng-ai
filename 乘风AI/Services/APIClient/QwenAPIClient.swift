@@ -7,7 +7,7 @@ class QwenAPIClient: ObservableObject {
     var model: String
     var urlSession: URLSession
     
-    init(apiKey: String, baseURL: String = "https://dashscope.aliyuncs.com/compatible-mode/v1", model: String = "qwen3.5-9b-chat", urlSession: URLSession = .shared) {
+    init(apiKey: String, baseURL: String = AppConstants.defaultBaseURL, model: String = AppConstants.defaultModel, urlSession: URLSession = .shared) {
         self.apiKey = apiKey
         self.baseURL = baseURL
         self.model = model

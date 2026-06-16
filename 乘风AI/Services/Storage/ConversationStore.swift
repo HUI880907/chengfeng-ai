@@ -2,7 +2,6 @@ import Foundation
 import Combine
 
 class ConversationStore: ObservableObject {
-    static let shared = ConversationStore()
     
     @Published var conversations: [Conversation] = [] {
         didSet {

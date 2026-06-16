@@ -8,42 +8,43 @@ struct ChengFengAIApp: App {
     @StateObject private var localModel: IOSLocalModelService
     @StateObject private var modelScheduler: ModelScheduler
     @StateObject private var speechService: SpeechService
-    @StateObject private var clipboardService: ClipboardService = ClipboardService()
-    @StateObject private var quickPromptService: QuickPromptService = QuickPromptService()
+    @StateObject private var clipboardService: ClipboardService
+    @StateObject private var quickPromptService: QuickPromptService
     @StateObject private var tokenUsageMonitor: TokenUsageMonitor
     @StateObject private var chatViewModel: ChatViewModel
     
     init() {
-        let settings = SettingsStore.shared
+        let settings = SettingsStore()
         _settingsStore = StateObject(wrappedValue: settings)
         
-        let apiClientInstance = QwenAPIClient(apiKey: settings.settings.apiKey)
-        _apiClient = StateObject(wrappedValue: apiClientInstance)
+        let conv = ConversationStore()
+        _conversationStore = StateObject(wrappedValue: conv)
         
-        let localModelInstance = IOSLocalModelService()
-        _localModel = StateObject(wrappedValue: localModelInstance)
+        let api = QwenAPIClient(apiKey: settings.settings.apiKey)
+        _apiClient = StateObject(wrappedValue: api)
+        
+        let local = IOSLocalModelService()
+        _localModel = StateObject(wrappedValue: local)
         
         let scheduler = ModelScheduler(
             currentProvider: .qwenCloud,
-            apiClient: apiClientInstance,
-            localModel: localModelInstance
+            apiClient: api,
+            localModel: local
         )
         _modelScheduler = StateObject(wrappedValue: scheduler)
         
-        let conversationStoreInstance = ConversationStore.shared
-        _conversationStore = StateObject(wrappedValue: conversationStoreInstance)
+        _speechService = StateObject(wrappedValue: SpeechService())
+        _clipboardService = StateObject(wrappedValue: ClipboardService())
+        _quickPromptService = StateObject(wrappedValue: QuickPromptService())
         
-        let speechServiceInstance = SpeechService()
-        _speechService = StateObject(wrappedValue: speechServiceInstance)
-        
-        let tokenUsageMonitorInstance = TokenUsageMonitor()
-        _tokenUsageMonitor = StateObject(wrappedValue: tokenUsageMonitorInstance)
+        let tokenMonitor = TokenUsageMonitor()
+        _tokenUsageMonitor = StateObject(wrappedValue: tokenMonitor)
         
         let chatVM = ChatViewModel(
-            conversationStore: conversationStoreInstance,
+            conversationStore: conv,
             modelScheduler: scheduler,
-            speechService: speechServiceInstance,
-            tokenMonitor: tokenUsageMonitorInstance
+            speechService: speechService,
+            tokenMonitor: tokenMonitor
         )
         _chatViewModel = StateObject(wrappedValue: chatVM)
         

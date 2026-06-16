@@ -1,0 +1,600 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		076973ABDAC4DA916E5083A2 /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E410C72F060FD3B6B1D37E82 /* SettingsStore.swift */; };
+		0C90A83672CE7995E91CBEA7 /* ClipboardService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46AC147EE311F8D4B2F7A90E /* ClipboardService.swift */; };
+		105A2092B251F5447CD1EE3A /* QuickPromptService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B07071A4201D65A819E43E3 /* QuickPromptService.swift */; };
+		1BCACD224F8A9150D2AEE3D0 /* ModelProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E2CC2329CC06CFE74FE4D9F /* ModelProvider.swift */; };
+		2393D7ECF55B127DAC3B9C41 /* TokenCounter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 806F2231E0F8A042676FA0A5 /* TokenCounter.swift */; };
+		2B32780D322A702C9CD7F34E /* ModelScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4D9A07FCB7EA9006EBF8618 /* ModelScheduler.swift */; };
+		341BE558C4D98A576C8F8E44 /* ChatInputBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3C61010A931283BB8BA4C3 /* ChatInputBarView.swift */; };
+		3532CCEECD73D81644A5E17C /* Bundle+AppVersion.swift in Sources */ = {isa = PBXBuildFile; fileRef = DED41CD1E648884917DD0BEA /* Bundle+AppVersion.swift */; };
+		357259F15A025DB32BDFFB22 /* Date+Helpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9ACD47F1A1346E87C620BD96 /* Date+Helpers.swift */; };
+		41B06EC6971CC5BC3C2ECA14 /* UserProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9246A579C5E167B6DA2D8D9B /* UserProfile.swift */; };
+		44B32E5D4C7E295CF5E95B5B /* APICredential.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FA44E187FA3AFB74C05F8CC /* APICredential.swift */; };
+		469D11B394EEDC65EC12BEA3 /* Attachment.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2C99D629288CA1441ABEFDC /* Attachment.swift */; };
+		49712851A2C3167C0A190E53 /* MessageListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87AD8F844229B2AA98F50C18 /* MessageListView.swift */; };
+		5081A48F3A2ACE654FEED800 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 845348E63F10B014759A46A0 /* SettingsView.swift */; };
+		51C9FC5090210AF494917EA6 /* MessageBubbleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FFB0F3EAFBC3894F3666E70 /* MessageBubbleView.swift */; };
+		5486669C634C1A5BB366B260 /* ExportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = EECEC083DD82A161B32FA214 /* ExportService.swift */; };
+		715EA432DBC562CDCC2B179C /* ProviderSwitchBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63B3CBE20AB4314ADC2C65B3 /* ProviderSwitchBanner.swift */; };
+		7830EBABC38EDF43DE7306E1 /* String+Helpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EE37D3AC0E2453D4474C869 /* String+Helpers.swift */; };
+		7A31C34718F237959E17B738 /* MainChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F5C75A9607F029E98B5F238 /* MainChatView.swift */; };
+		7B1378CDEFEF526FF15C7476 /* SidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BEC77C8714F6F1E1E30240A /* SidebarView.swift */; };
+		7ED9F77235A01F98A008399C /* QwenAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1F0BFF11D2A59D6ADDF94BD /* QwenAPIClient.swift */; };
+		7F5273F55323481363FBA065 /* ChengFengAIApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4E922398DCC85F77240130 /* ChengFengAIApp.swift */; };
+		8A94D3D3184094401E0C3CCE /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D345680CF1AD70EB68399B0 /* AppSettings.swift */; };
+		9B0404414332E0FE11CEF169 /* Message.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5692E596785F65DD89BD35E7 /* Message.swift */; };
+		AB126FF3F98F7F6B1C0E24CA /* IOSLocalModelService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C092A07D53C6F82AF38095C /* IOSLocalModelService.swift */; };
+		B042D94CCAFF3FBD01EB232C /* ConversationStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FB1AB465F97EEA84C62CF77 /* ConversationStore.swift */; };
+		C44551ECEAB187F420FB206C /* SpeechSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABDD17CB9E07FC856D86CBED /* SpeechSettings.swift */; };
+		CEF53F06AC340AB83329A56E /* ShareService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4428E403100478C29AD751B5 /* ShareService.swift */; };
+		D3BB81E47B16E4B19CFB8A97 /* ExportPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AD769916CA7B3684F6EB2B9 /* ExportPanelView.swift */; };
+		D7F5FD1AC9495EF713682F67 /* Conversation.swift in Sources */ = {isa = PBXBuildFile; fileRef = B96DAAF22E01DAEED9BC2381 /* Conversation.swift */; };
+		E72B48BD8E3337043D2C725B /* TokenUsageMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0572992F50556BE479AD7659 /* TokenUsageMonitor.swift */; };
+		E97B492A73B14084D748B606 /* Color+AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A63AE3CFA50BB0D1A694BA99 /* Color+AppTheme.swift */; };
+		ED61F7FA73116A510F772518 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFB163757D2835D76B1DA8CE /* RootView.swift */; };
+		F0CCE623F86B13CD5958AF11 /* ImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BFEB0445B1C801DEC4F93E8 /* ImagePicker.swift */; };
+		F621DE8CBF3C991753596BC3 /* ChatViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 821A75195BAC25AD96DB6F64 /* ChatViewModel.swift */; };
+		F974F4105DD5E3DEAB38689A /* AttachmentPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F953625DE952BACB61383938 /* AttachmentPickerView.swift */; };
+		FBAC27646A91FEF6F234CB85 /* SpeechService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9612EDD18538D59ACDCEA8ED /* SpeechService.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0572992F50556BE479AD7659 /* TokenUsageMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TokenUsageMonitor.swift; sourceTree = "<group>"; };
+		2C092A07D53C6F82AF38095C /* IOSLocalModelService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOSLocalModelService.swift; sourceTree = "<group>"; };
+		2FB1AB465F97EEA84C62CF77 /* ConversationStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationStore.swift; sourceTree = "<group>"; };
+		2FFB0F3EAFBC3894F3666E70 /* MessageBubbleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageBubbleView.swift; sourceTree = "<group>"; };
+		3FA44E187FA3AFB74C05F8CC /* APICredential.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APICredential.swift; sourceTree = "<group>"; };
+		4428E403100478C29AD751B5 /* ShareService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareService.swift; sourceTree = "<group>"; };
+		46AC147EE311F8D4B2F7A90E /* ClipboardService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardService.swift; sourceTree = "<group>"; };
+		4B4E922398DCC85F77240130 /* ChengFengAIApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChengFengAIApp.swift; sourceTree = "<group>"; };
+		5692E596785F65DD89BD35E7 /* Message.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Message.swift; sourceTree = "<group>"; };
+		5B07071A4201D65A819E43E3 /* QuickPromptService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickPromptService.swift; sourceTree = "<group>"; };
+		5D345680CF1AD70EB68399B0 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		5E2CC2329CC06CFE74FE4D9F /* ModelProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelProvider.swift; sourceTree = "<group>"; };
+		5EE37D3AC0E2453D4474C869 /* String+Helpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+Helpers.swift"; sourceTree = "<group>"; };
+		5F0B4AB8819AF70C6261756F /* 乘风AI.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "乘风AI.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		5F5C75A9607F029E98B5F238 /* MainChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainChatView.swift; sourceTree = "<group>"; };
+		63B3CBE20AB4314ADC2C65B3 /* ProviderSwitchBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProviderSwitchBanner.swift; sourceTree = "<group>"; };
+		6BEC77C8714F6F1E1E30240A /* SidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarView.swift; sourceTree = "<group>"; };
+		7AD769916CA7B3684F6EB2B9 /* ExportPanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportPanelView.swift; sourceTree = "<group>"; };
+		7BFEB0445B1C801DEC4F93E8 /* ImagePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagePicker.swift; sourceTree = "<group>"; };
+		806F2231E0F8A042676FA0A5 /* TokenCounter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TokenCounter.swift; sourceTree = "<group>"; };
+		821A75195BAC25AD96DB6F64 /* ChatViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatViewModel.swift; sourceTree = "<group>"; };
+		845348E63F10B014759A46A0 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		87AD8F844229B2AA98F50C18 /* MessageListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageListView.swift; sourceTree = "<group>"; };
+		9246A579C5E167B6DA2D8D9B /* UserProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserProfile.swift; sourceTree = "<group>"; };
+		94BBEB6376FD2DEB6E697B34 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		9612EDD18538D59ACDCEA8ED /* SpeechService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechService.swift; sourceTree = "<group>"; };
+		9ACD47F1A1346E87C620BD96 /* Date+Helpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Date+Helpers.swift"; sourceTree = "<group>"; };
+		A2C99D629288CA1441ABEFDC /* Attachment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Attachment.swift; sourceTree = "<group>"; };
+		A63AE3CFA50BB0D1A694BA99 /* Color+AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+AppTheme.swift"; sourceTree = "<group>"; };
+		AB3C61010A931283BB8BA4C3 /* ChatInputBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatInputBarView.swift; sourceTree = "<group>"; };
+		ABDD17CB9E07FC856D86CBED /* SpeechSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechSettings.swift; sourceTree = "<group>"; };
+		B1F0BFF11D2A59D6ADDF94BD /* QwenAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QwenAPIClient.swift; sourceTree = "<group>"; };
+		B4D9A07FCB7EA9006EBF8618 /* ModelScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelScheduler.swift; sourceTree = "<group>"; };
+		B96DAAF22E01DAEED9BC2381 /* Conversation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Conversation.swift; sourceTree = "<group>"; };
+		DED41CD1E648884917DD0BEA /* Bundle+AppVersion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Bundle+AppVersion.swift"; sourceTree = "<group>"; };
+		E410C72F060FD3B6B1D37E82 /* SettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStore.swift; sourceTree = "<group>"; };
+		EECEC083DD82A161B32FA214 /* ExportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportService.swift; sourceTree = "<group>"; };
+		EFB163757D2835D76B1DA8CE /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		F953625DE952BACB61383938 /* AttachmentPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttachmentPickerView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		011529C2901EFBB31ABE6092 /* FileInteraction */ = {
+			isa = PBXGroup;
+			children = (
+				46AC147EE311F8D4B2F7A90E /* ClipboardService.swift */,
+				5B07071A4201D65A819E43E3 /* QuickPromptService.swift */,
+			);
+			path = FileInteraction;
+			sourceTree = "<group>";
+		};
+		0264FC626627352C27B6B354 /* Speech */ = {
+			isa = PBXGroup;
+			children = (
+				9612EDD18538D59ACDCEA8ED /* SpeechService.swift */,
+				ABDD17CB9E07FC856D86CBED /* SpeechSettings.swift */,
+			);
+			path = Speech;
+			sourceTree = "<group>";
+		};
+		1199F7763FB39EAA2BC5DCCE /* APIClient */ = {
+			isa = PBXGroup;
+			children = (
+				B1F0BFF11D2A59D6ADDF94BD /* QwenAPIClient.swift */,
+			);
+			path = APIClient;
+			sourceTree = "<group>";
+		};
+		2AA291D12A19040F040F33D5 /* LocalModel */ = {
+			isa = PBXGroup;
+			children = (
+				2C092A07D53C6F82AF38095C /* IOSLocalModelService.swift */,
+			);
+			path = LocalModel;
+			sourceTree = "<group>";
+		};
+		40070AC9D3B58CD9BEAC6837 /* Storage */ = {
+			isa = PBXGroup;
+			children = (
+				2FB1AB465F97EEA84C62CF77 /* ConversationStore.swift */,
+				E410C72F060FD3B6B1D37E82 /* SettingsStore.swift */,
+			);
+			path = Storage;
+			sourceTree = "<group>";
+		};
+		5CE429F3575BA472C4015D89 /* Sidebar */ = {
+			isa = PBXGroup;
+			children = (
+				6BEC77C8714F6F1E1E30240A /* SidebarView.swift */,
+			);
+			path = Sidebar;
+			sourceTree = "<group>";
+		};
+		883390499E23146C32C6367B /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				845348E63F10B014759A46A0 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		8989BED6149A237B5928F761 /* Chat */ = {
+			isa = PBXGroup;
+			children = (
+				F953625DE952BACB61383938 /* AttachmentPickerView.swift */,
+				AB3C61010A931283BB8BA4C3 /* ChatInputBarView.swift */,
+				5F5C75A9607F029E98B5F238 /* MainChatView.swift */,
+				2FFB0F3EAFBC3894F3666E70 /* MessageBubbleView.swift */,
+				87AD8F844229B2AA98F50C18 /* MessageListView.swift */,
+				EFB163757D2835D76B1DA8CE /* RootView.swift */,
+			);
+			path = Chat;
+			sourceTree = "<group>";
+		};
+		A0548F54C0807B31B8CE96DA /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				8989BED6149A237B5928F761 /* Chat */,
+				C8DDA0FF4239C78099DEBCB9 /* Components */,
+				E4F4AB5ED3BFA085EC7AA92C /* Export */,
+				883390499E23146C32C6367B /* Settings */,
+				5CE429F3575BA472C4015D89 /* Sidebar */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		A44283B81D5E291CAC47ADB8 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				1199F7763FB39EAA2BC5DCCE /* APIClient */,
+				A740622A24ECE6332E649BD4 /* Export */,
+				011529C2901EFBB31ABE6092 /* FileInteraction */,
+				2AA291D12A19040F040F33D5 /* LocalModel */,
+				D9D52945697461929777125C /* ModelScheduler */,
+				0264FC626627352C27B6B354 /* Speech */,
+				40070AC9D3B58CD9BEAC6837 /* Storage */,
+				DB70CA2305C20BB85006A15D /* TokenUsage */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		A740622A24ECE6332E649BD4 /* Export */ = {
+			isa = PBXGroup;
+			children = (
+				EECEC083DD82A161B32FA214 /* ExportService.swift */,
+				4428E403100478C29AD751B5 /* ShareService.swift */,
+			);
+			path = Export;
+			sourceTree = "<group>";
+		};
+		B45F225A63CFA2EE6614D13B = {
+			isa = PBXGroup;
+			children = (
+				E2A50E5B7153AE10BFE1A386 /* 乘风AI */,
+				CD29D32904E2A8B6C690FA04 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C8DDA0FF4239C78099DEBCB9 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				7BFEB0445B1C801DEC4F93E8 /* ImagePicker.swift */,
+				63B3CBE20AB4314ADC2C65B3 /* ProviderSwitchBanner.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		C95B10E6AD7FAA6F182D2C8E /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				3FA44E187FA3AFB74C05F8CC /* APICredential.swift */,
+				5D345680CF1AD70EB68399B0 /* AppSettings.swift */,
+				A2C99D629288CA1441ABEFDC /* Attachment.swift */,
+				B96DAAF22E01DAEED9BC2381 /* Conversation.swift */,
+				5692E596785F65DD89BD35E7 /* Message.swift */,
+				5E2CC2329CC06CFE74FE4D9F /* ModelProvider.swift */,
+				9246A579C5E167B6DA2D8D9B /* UserProfile.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		CD29D32904E2A8B6C690FA04 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5F0B4AB8819AF70C6261756F /* 乘风AI.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D78DEC5344B16475D77CDCA4 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				821A75195BAC25AD96DB6F64 /* ChatViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		D9D52945697461929777125C /* ModelScheduler */ = {
+			isa = PBXGroup;
+			children = (
+				B4D9A07FCB7EA9006EBF8618 /* ModelScheduler.swift */,
+			);
+			path = ModelScheduler;
+			sourceTree = "<group>";
+		};
+		DB70CA2305C20BB85006A15D /* TokenUsage */ = {
+			isa = PBXGroup;
+			children = (
+				0572992F50556BE479AD7659 /* TokenUsageMonitor.swift */,
+			);
+			path = TokenUsage;
+			sourceTree = "<group>";
+		};
+		E2A50E5B7153AE10BFE1A386 /* 乘风AI */ = {
+			isa = PBXGroup;
+			children = (
+				4B4E922398DCC85F77240130 /* ChengFengAIApp.swift */,
+				94BBEB6376FD2DEB6E697B34 /* Info.plist */,
+				C95B10E6AD7FAA6F182D2C8E /* Models */,
+				A44283B81D5E291CAC47ADB8 /* Services */,
+				EC162C2BB45D6DB38435784B /* Utils */,
+				D78DEC5344B16475D77CDCA4 /* ViewModels */,
+				A0548F54C0807B31B8CE96DA /* Views */,
+			);
+			path = "乘风AI";
+			sourceTree = "<group>";
+		};
+		E4F4AB5ED3BFA085EC7AA92C /* Export */ = {
+			isa = PBXGroup;
+			children = (
+				7AD769916CA7B3684F6EB2B9 /* ExportPanelView.swift */,
+			);
+			path = Export;
+			sourceTree = "<group>";
+		};
+		EC162C2BB45D6DB38435784B /* Utils */ = {
+			isa = PBXGroup;
+			children = (
+				DED41CD1E648884917DD0BEA /* Bundle+AppVersion.swift */,
+				A63AE3CFA50BB0D1A694BA99 /* Color+AppTheme.swift */,
+				9ACD47F1A1346E87C620BD96 /* Date+Helpers.swift */,
+				5EE37D3AC0E2453D4474C869 /* String+Helpers.swift */,
+				806F2231E0F8A042676FA0A5 /* TokenCounter.swift */,
+			);
+			path = Utils;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		9609320AAFC83F1CFB2FDB2F /* 乘风AI */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 31D45E5CFC7AA7CB0F093043 /* Build configuration list for PBXNativeTarget "乘风AI" */;
+			buildPhases = (
+				311D3EFB4F69E310446D8667 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "乘风AI";
+			packageProductDependencies = (
+			);
+			productName = "乘风AI";
+			productReference = 5F0B4AB8819AF70C6261756F /* 乘风AI.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		732A9AF34A14EC099626EC75 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					9609320AAFC83F1CFB2FDB2F = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = CC75643FE9CDC8176707B6EB /* Build configuration list for PBXProject "乘风AI" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = B45F225A63CFA2EE6614D13B;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = CD29D32904E2A8B6C690FA04 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				9609320AAFC83F1CFB2FDB2F /* 乘风AI */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		311D3EFB4F69E310446D8667 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				44B32E5D4C7E295CF5E95B5B /* APICredential.swift in Sources */,
+				8A94D3D3184094401E0C3CCE /* AppSettings.swift in Sources */,
+				469D11B394EEDC65EC12BEA3 /* Attachment.swift in Sources */,
+				F974F4105DD5E3DEAB38689A /* AttachmentPickerView.swift in Sources */,
+				3532CCEECD73D81644A5E17C /* Bundle+AppVersion.swift in Sources */,
+				341BE558C4D98A576C8F8E44 /* ChatInputBarView.swift in Sources */,
+				F621DE8CBF3C991753596BC3 /* ChatViewModel.swift in Sources */,
+				7F5273F55323481363FBA065 /* ChengFengAIApp.swift in Sources */,
+				0C90A83672CE7995E91CBEA7 /* ClipboardService.swift in Sources */,
+				E97B492A73B14084D748B606 /* Color+AppTheme.swift in Sources */,
+				D7F5FD1AC9495EF713682F67 /* Conversation.swift in Sources */,
+				B042D94CCAFF3FBD01EB232C /* ConversationStore.swift in Sources */,
+				357259F15A025DB32BDFFB22 /* Date+Helpers.swift in Sources */,
+				D3BB81E47B16E4B19CFB8A97 /* ExportPanelView.swift in Sources */,
+				5486669C634C1A5BB366B260 /* ExportService.swift in Sources */,
+				AB126FF3F98F7F6B1C0E24CA /* IOSLocalModelService.swift in Sources */,
+				F0CCE623F86B13CD5958AF11 /* ImagePicker.swift in Sources */,
+				7A31C34718F237959E17B738 /* MainChatView.swift in Sources */,
+				9B0404414332E0FE11CEF169 /* Message.swift in Sources */,
+				51C9FC5090210AF494917EA6 /* MessageBubbleView.swift in Sources */,
+				49712851A2C3167C0A190E53 /* MessageListView.swift in Sources */,
+				1BCACD224F8A9150D2AEE3D0 /* ModelProvider.swift in Sources */,
+				2B32780D322A702C9CD7F34E /* ModelScheduler.swift in Sources */,
+				715EA432DBC562CDCC2B179C /* ProviderSwitchBanner.swift in Sources */,
+				105A2092B251F5447CD1EE3A /* QuickPromptService.swift in Sources */,
+				7ED9F77235A01F98A008399C /* QwenAPIClient.swift in Sources */,
+				ED61F7FA73116A510F772518 /* RootView.swift in Sources */,
+				076973ABDAC4DA916E5083A2 /* SettingsStore.swift in Sources */,
+				5081A48F3A2ACE654FEED800 /* SettingsView.swift in Sources */,
+				CEF53F06AC340AB83329A56E /* ShareService.swift in Sources */,
+				7B1378CDEFEF526FF15C7476 /* SidebarView.swift in Sources */,
+				FBAC27646A91FEF6F234CB85 /* SpeechService.swift in Sources */,
+				C44551ECEAB187F420FB206C /* SpeechSettings.swift in Sources */,
+				7830EBABC38EDF43DE7306E1 /* String+Helpers.swift in Sources */,
+				2393D7ECF55B127DAC3B9C41 /* TokenCounter.swift in Sources */,
+				E72B48BD8E3337043D2C725B /* TokenUsageMonitor.swift in Sources */,
+				41B06EC6971CC5BC3C2ECA14 /* UserProfile.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		43D8FE5356314B31A3E4A2C9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = "乘风AI/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.chengfeng.ai;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		5A63C76583FA3078A4E40D23 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = "乘风AI/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.chengfeng.ai;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		754B13138A05E3F902516727 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_BITCODE = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_MODULE_NAME = ChengFengAI;
+				PRODUCT_NAME = "乘风AI";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F4733CE4BF2422D9A3F8381F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_BITCODE = NO;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_MODULE_NAME = ChengFengAI;
+				PRODUCT_NAME = "乘风AI";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		31D45E5CFC7AA7CB0F093043 /* Build configuration list for PBXNativeTarget "乘风AI" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A63C76583FA3078A4E40D23 /* Debug */,
+				43D8FE5356314B31A3E4A2C9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CC75643FE9CDC8176707B6EB /* Build configuration list for PBXProject "乘风AI" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				754B13138A05E3F902516727 /* Debug */,
+				F4733CE4BF2422D9A3F8381F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 732A9AF34A14EC099626EC75 /* Project object */;
+}
