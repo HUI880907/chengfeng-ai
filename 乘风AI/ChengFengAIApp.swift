@@ -2,15 +2,15 @@ import SwiftUI
 
 @main
 struct ChengFengAIApp: App {
-    @StateObject private var settingsStore: SettingsStore = SettingsStore()
-    @StateObject private var conversationStore: ConversationStore = ConversationStore()
+    @StateObject private var settingsStore: SettingsStore
+    @StateObject private var conversationStore: ConversationStore
     @StateObject private var apiClient: QwenAPIClient
-    @StateObject private var localModel: IOSLocalModelService = IOSLocalModelService()
+    @StateObject private var localModel: IOSLocalModelService
     @StateObject private var modelScheduler: ModelScheduler
-    @StateObject private var speechService: SpeechService = SpeechService()
+    @StateObject private var speechService: SpeechService
     @StateObject private var clipboardService: ClipboardService = ClipboardService()
     @StateObject private var quickPromptService: QuickPromptService = QuickPromptService()
-    @StateObject private var tokenUsageMonitor: TokenUsageMonitor = TokenUsageMonitor()
+    @StateObject private var tokenUsageMonitor: TokenUsageMonitor
     @StateObject private var chatViewModel: ChatViewModel
     
     init() {
@@ -33,11 +33,17 @@ struct ChengFengAIApp: App {
         let conversationStoreInstance = ConversationStore.shared
         _conversationStore = StateObject(wrappedValue: conversationStoreInstance)
         
+        let speechServiceInstance = SpeechService()
+        _speechService = StateObject(wrappedValue: speechServiceInstance)
+        
+        let tokenUsageMonitorInstance = TokenUsageMonitor()
+        _tokenUsageMonitor = StateObject(wrappedValue: tokenUsageMonitorInstance)
+        
         let chatVM = ChatViewModel(
             conversationStore: conversationStoreInstance,
             modelScheduler: scheduler,
-            speechService: speechService,
-            tokenMonitor: tokenUsageMonitor
+            speechService: speechServiceInstance,
+            tokenMonitor: tokenUsageMonitorInstance
         )
         _chatViewModel = StateObject(wrappedValue: chatVM)
         
