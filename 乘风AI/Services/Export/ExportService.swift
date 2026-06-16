@@ -3,7 +3,7 @@ import Foundation
 class ExportService {
     func exportConversation(_ conversation: Conversation, format: ExportFormat) -> URL? {
         let fileName = "\(conversation.title).\(format.rawValue)"
-        let safeFileName = fileName.replacingOccurrences(of: "/", with: "_")
+        let safeFileName = sanitizeFileName(fileName)
         
         let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
         let fileURL = documents.appendingPathComponent(safeFileName)
@@ -94,6 +94,22 @@ class ExportService {
             }
         }
         return urls
+    }
+    
+    private func sanitizeFileName(_ fileName: String) -> String {
+        let invalidCharacters = CharacterSet(charactersIn: "/\\:*?\"<>|%")
+        let components = fileName.components(separatedBy: invalidCharacters)
+        let sanitized = components.joined(separator: "_")
+        
+        if sanitized.isEmpty {
+            return "untitled"
+        }
+        
+        if sanitized.count > 255 {
+            return String(sanitized.prefix(255))
+        }
+        
+        return sanitized
     }
 }
 

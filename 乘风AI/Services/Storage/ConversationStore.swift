@@ -14,7 +14,7 @@ class ConversationStore: ObservableObject {
     private let fileManager = FileManager.default
     private var conversationsURL: URL {
         let documents = fileManager.urls(for: .documentDirectory, in: .userDomainMask).first!
-        return documents.appendingPathComponent("chenfeng_conversations.json")
+        return documents.appendingPathComponent("conversations.json")
     }
     
     init() {
