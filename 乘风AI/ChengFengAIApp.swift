@@ -33,7 +33,8 @@ struct ChengFengAIApp: App {
         )
         _modelScheduler = StateObject(wrappedValue: scheduler)
         
-        _speechService = StateObject(wrappedValue: SpeechService())
+        let speech = SpeechService()
+        _speechService = StateObject(wrappedValue: speech)
         _clipboardService = StateObject(wrappedValue: ClipboardService())
         _quickPromptService = StateObject(wrappedValue: QuickPromptService())
         
@@ -43,7 +44,7 @@ struct ChengFengAIApp: App {
         let chatVM = ChatViewModel(
             conversationStore: conv,
             modelScheduler: scheduler,
-            speechService: speechService,
+            speechService: speech,
             tokenMonitor: tokenMonitor
         )
         _chatViewModel = StateObject(wrappedValue: chatVM)
